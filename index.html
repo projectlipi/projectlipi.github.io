@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lipi: the personal AI assistant</title>
+  <meta name="description" content="Lipi is a private AI assistant for reading, research and writing. It runs on your own computer, works offline, and keeps your files on your device." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+    :root {
+      --bg: #f8f8f9; --panel: #ffffff; --line: #e4e4e8; --text: #16161a; --muted: #5b5b66; --accent: #2f4c8f; --accent-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #161618; --panel: #1b1b1e; --line: #2c2c31; --text: #f2f2f4; --muted: #a6a6b0; --accent: #9fb3ec; --accent-text: #10131c; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 'Mulish', 'Segoe UI', Arial, sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    header { border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .brand svg { width: 26px; height: 26px; color: var(--text); }
+    nav a { margin-left: 22px; font-weight: 700; font-size: 14px; color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .hero svg { width: 64px; height: 64px; color: var(--text); }
+    h1 { font-size: 44px; line-height: 1.15; margin: 18px 0 12px; font-weight: 800; letter-spacing: -0.01em; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 auto 30px; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px; font-weight: 800; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+    .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn[aria-disabled='true'] { opacity: 0.6; pointer-events: none; }
+    .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 26px; margin: 0 0 8px; font-weight: 800; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .steps { margin: 0; padding-left: 20px; }
+    .steps li { margin-bottom: 8px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 32px; }
+      .lead { font-size: 17px; }
+      .grid, .two { grid-template-columns: 1fr; }
+      nav a { margin-left: 14px; }
+      nav a.hide-sm { display: none; }
+      .hero { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="180 230 664 600">
+      <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
+      <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
+      <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
+      <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
+      <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--accent)" />
+      <circle cx="512" cy="287" r="50" fill="var(--accent)" />
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#"><svg><use href="#mark" /></svg>Lipi</a>
+      <nav>
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <svg><use href="#mark" /></svg>
+      <h1>Lipi, the personal AI assistant</h1>
+      <p class="lead">A private assistant for reading, research and writing. It runs on your own computer, works offline, and your files never leave your device.</p>
+      <div class="buttons" id="download">
+        <a class="btn primary" href="https://github.com/akshaykumarroy/lipi.github.io/releases/latest/download/Lipi-Setup-Windows.exe">Download for Windows</a>
+        <a class="btn" aria-disabled="true">Mac: coming soon</a>
+      </div>
+      <p class="note">Free during early access. Windows 10 or 11, 64-bit, 8 GB memory or more (16 GB recommended).</p>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>What Lipi does</h2>
+        <p class="sub">Made for students, scholars and writers.</p>
+        <div class="grid">
+          <div class="card"><h3>Chat on your computer</h3><p>Ask questions and draft text with AI models that run on your own machine. No account needed.</p></div>
+          <div class="card"><h3>Your library</h3><p>Add PDFs or a DOI. Ask about your papers and get answers with page numbers you can click.</p></div>
+          <div class="card"><h3>Notebook</h3><p>Write papers with in-text citations and a reference list in APA and other styles. Export to Word, PDF or LaTeX.</p></div>
+          <div class="card"><h3>PDF reader</h3><p>Read with a dictionary, citation cards on hover, and a chat that knows the page you are on.</p></div>
+          <div class="card"><h3>Research mode</h3><p>Lipi plans a search, reads sources, and writes a summary with its sources listed.</p></div>
+          <div class="card"><h3>Writing help</h3><p>Spelling, punctuation and grammar checks, with word and phrase suggestions as you type.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap two">
+        <div>
+          <h2>Private by design</h2>
+          <p class="sub">Your chats, notes and papers are saved on your computer, in a folder you can open.</p>
+        </div>
+        <div>
+          <ul class="steps">
+            <li>The built-in models work without the internet.</li>
+            <li>Web search is optional. You can turn it off in Settings.</li>
+            <li>Online models are optional and use your own key.</li>
+            <li>No sign-in and no ads.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <div>
+          <h2>Installing on Windows</h2>
+          <p class="sub">Lipi is new, so Windows may show a blue "Windows protected your PC" box the first time.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li>Open <b>Lipi-Setup-Windows.exe</b>.</li>
+            <li>If Windows warns you, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>When Lipi opens, choose a model to download once. After that it works offline.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Lipi. Free during early access.</p>
+      <p>The local models are open models (including Google's Gemma), used under their own licences. Mulish font: SIL Open Font License.</p>
+    </div>
+  </footer>
+</body>
+</html>
