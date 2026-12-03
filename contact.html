@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Lipi</title>
+  <meta name="description" content="Ask a question, report a problem or share an idea about Lipi, the private AI assistant for reading, research and writing." />
+  <script src="theme.js"></script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+    :root {
+      --paper: #fbfbfd; --panel: #ffffff; --soft: #eef1f8; --line: #dfe3ec; --field: #c9cfdc;
+      --text: #15161c; --muted: #565a68; --blue: #2f4c8f; --on-blue: #ffffff;
+      --saffron: #e39b2d; --ok: #2e7d5b; --err: #c43c3c;
+      --sans: 'Mulish', 'Segoe UI', Arial, sans-serif;
+      --lift: 0 18px 40px -18px rgba(27, 44, 87, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --paper: #141519; --panel: #1b1c21; --soft: #22252e; --line: #2e313b; --field: #3a3e4a;
+        --text: #f1f2f5; --muted: #a7abb8; --blue: #9fb3ec; --on-blue: #10131c;
+        --ok: #6cc49b; --err: #f07a7a; --lift: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+      }
+    }
+    :root[data-theme=dark] {
+        --paper: #141519; --panel: #1b1c21; --soft: #22252e; --line: #2e313b; --field: #3a3e4a;
+        --text: #f1f2f5; --muted: #a7abb8; --blue: #9fb3ec; --on-blue: #10131c;
+        --ok: #6cc49b; --err: #f07a7a; --lift: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    }
+
+    .theme { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; padding: 0; flex: none; }
+    .theme:hover { color: var(--text); }
+    .theme svg { width: 18px; height: 18px; }
+    .theme .moon { display: block; } .theme .sun { display: none; }
+    :root[data-theme=dark] .theme .moon { display: none; } :root[data-theme=dark] .theme .sun { display: block; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .theme .moon { display: none; } :root:not([data-theme=light]) .theme .sun { display: block; } }
+    html { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-weight: 900; letter-spacing: -0.03em; margin: 0; }
+    p { margin: 0; }
+
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand svg { width: 28px; height: 28px; }
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { font-weight: 700; font-size: 15px; color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a[aria-current='page'] { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 10px; font: 800 16px/1 var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); cursor: pointer; }
+    .btn.primary { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.small { padding: 9px 15px; font-size: 14px; }
+    .btn[disabled] { opacity: .65; cursor: progress; }
+
+    main { padding: 72px 0 104px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 72px; align-items: start; }
+    h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.045em; margin-bottom: 18px; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 30em; margin-bottom: 40px; }
+
+    /* Form */
+    form { display: grid; gap: 26px; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend, label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 8px; padding: 0; }
+    .opt { font-weight: 600; color: var(--muted); }
+    .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .topics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .topics label { margin: 0; display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--field); border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 15px; background: var(--panel); }
+    .topics label span { font-weight: 600; font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .topics input:checked + label { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); background: color-mix(in srgb, var(--blue) 7%, var(--panel)); }
+    .topics input:checked + label b { color: var(--blue); }
+    .topics input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    input[type=text], input[type=email], textarea { width: 100%; font: 16px/1.5 var(--sans); color: var(--text); background: var(--panel); border: 1px solid var(--field); border-radius: 10px; padding: 12px 14px; }
+    input[type=text]:focus, input[type=email]:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent); }
+    textarea { min-height: 190px; resize: vertical; }
+    [aria-invalid='true'] { border-color: var(--err) !important; }
+    .err { color: var(--err); font-size: 14px; font-weight: 700; margin-top: 6px; }
+    .err:empty { display: none; }
+    .hint { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .count { float: right; font-weight: 600; color: var(--muted); font-size: 13px; }
+    .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .send p { color: var(--muted); font-size: 14px; }
+    .alert { border: 1px solid color-mix(in srgb, var(--err) 45%, var(--line)); background: color-mix(in srgb, var(--err) 8%, var(--panel)); color: var(--text); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+    .alert:empty { display: none; }
+
+    /* Sent */
+    .sent { border: 1px solid var(--line); border-radius: 16px; padding: 36px; background: var(--panel); box-shadow: var(--lift); }
+    .sent svg { width: 56px; height: 56px; margin-bottom: 14px; }
+    .sent h2 { font-size: 30px; margin-bottom: 8px; }
+    .sent p { color: var(--muted); margin-bottom: 22px; }
+    .sent rect, .sent circle { transform-box: fill-box; transform-origin: center; }
+    .sent.on rect { animation: wave 1s ease-in-out 2; }
+    .sent.on rect:nth-child(2) { animation-delay: .1s } .sent.on rect:nth-child(3) { animation-delay: .2s } .sent.on rect:nth-child(4) { animation-delay: .3s }
+
+    /* Quick answers */
+    aside { position: sticky; top: 96px; }
+    aside h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    aside > p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    details { border-top: 1px solid var(--line); }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { list-style: none; cursor: pointer; padding: 16px 32px 16px 0; font-weight: 800; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+    details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+    details p { color: var(--muted); font-size: 15px; padding: 0 0 18px; max-width: 34em; }
+    details p + p { margin-top: -8px; }
+    .follow { margin-top: 36px; }
+    .follow h2 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .follow > p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .inapp { margin-top: 28px; background: var(--soft); border-radius: 14px; padding: 20px 22px; font-size: 15px; }
+    .inapp b { display: block; font-size: 16px; margin-bottom: 4px; }
+    .inapp p { color: var(--muted); }
+    .path { color: var(--text); font-weight: 800; }
+
+
+    .social { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .soc { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; border-radius: 8px; padding: 6px; font-weight: 800; font-size: 14px; }
+    .soc svg { width: 20px; height: 20px; flex: none; }
+    a.soc:hover { color: var(--blue); background: var(--soft); }
+    .soc.empty { opacity: .35; }
+    .social[data-labels] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+    .social[data-labels] .soc { padding: 8px 6px; color: var(--text); }
+    .social[data-labels] .soc svg { color: var(--blue); }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+    footer a { color: var(--muted); }
+
+    @keyframes wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; gap: 56px; }
+      aside { position: static; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      nav { gap: 18px; }
+      nav a.hide-sm { display: none; }
+      main { padding: 44px 0 72px; }
+      .lead { font-size: 17px; margin-bottom: 30px; }
+      .topics { grid-template-columns: 1fr 1fr; }
+      .pair { grid-template-columns: 1fr; }
+      .sent { padding: 26px 22px; }
+      .send .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="180 230 664 600">
+      <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
+      <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
+      <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
+      <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
+      <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--blue)" />
+      <circle cx="512" cy="287" r="50" fill="var(--saffron)" />
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark" /></svg>Lipi</a>
+      <nav aria-label="Main">
+        <a href="index.html#try" class="hide-sm">What it does</a>
+        <a href="about.html" class="hide-sm">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <button class="theme" type="button" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        <a class="btn primary small" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap layout">
+      <div>
+        <h1>Write to us.</h1>
+        <p class="lead">Ask a question, report a problem or share an idea about Lipi. We read every message and reply by email.</p>
+
+        <div id="form-area">
+          <form id="contact" novalidate>
+            <fieldset>
+              <legend>What is it about?</legend>
+              <div class="topics">
+                <input type="radio" name="kind" id="k-q" value="Question" checked /><label for="k-q"><b>Question</b><span>How something works</span></label>
+                <input type="radio" name="kind" id="k-p" value="Problem" /><label for="k-p"><b>Problem</b><span>Something went wrong</span></label>
+                <input type="radio" name="kind" id="k-i" value="Idea" /><label for="k-i"><b>Idea</b><span>Something Lipi could do</span></label>
+                <input type="radio" name="kind" id="k-r" value="Praise" /><label for="k-r"><b>Praise</b><span>Something you like</span></label>
+              </div>
+            </fieldset>
+
+            <div class="pair">
+              <div>
+                <label for="email">Your email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err email-hint" />
+                <p class="hint" id="email-hint">We use it only to reply to you.</p>
+                <p class="err" id="email-err"></p>
+              </div>
+              <div>
+                <label for="name">Your name <span class="opt">(optional)</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="80" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message">Message <span class="count" id="count" aria-live="off">0 / 8000</span></label>
+              <textarea id="message" name="message" maxlength="8000" required aria-describedby="msg-err msg-hint"></textarea>
+              <p class="hint" id="msg-hint">For a problem, say what you were doing, what happened, and your Lipi version (shown in Settings, About).</p>
+              <p class="err" id="msg-err"></p>
+            </div>
+
+            <div class="trap" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="alert" id="alert" role="alert"></p>
+
+            <div class="send">
+              <button class="btn primary" type="submit" id="submit">Send message</button>
+              <p>Free and private. No account needed.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="sent" id="sent" hidden tabindex="-1">
+          <svg viewBox="180 230 664 600" aria-hidden="true">
+            <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
+            <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
+            <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
+            <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
+            <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--blue)" />
+            <circle cx="512" cy="287" r="50" fill="var(--saffron)" />
+          </svg>
+          <h2>Message sent</h2>
+          <p>Thank you. We will reply to <b id="sent-to"></b>. If you don't see a reply, check your spam folder.</p>
+          <button class="btn" type="button" id="again">Send another message</button>
+        </div>
+      </div>
+
+      <aside aria-labelledby="quick">
+        <h2 id="quick">Quick answers</h2>
+        <p>These come up most often.</p>
+        <details>
+          <summary>Windows says "Windows protected your PC"</summary>
+          <p>Lipi is new, so Windows doesn't know it yet. Click More info, then Run anyway. This only happens the first time.</p>
+        </details>
+        <details>
+          <summary>Does Lipi work on Mac or Android?</summary>
+          <p>Lipi runs on Windows 10 and 11, and on Macs with Apple silicon (M1 or newer). The Android app is coming soon.</p>
+        </details>
+        <details>
+          <summary>Does Lipi send my files anywhere?</summary>
+          <p>No. Your chats, PDFs and papers stay in one folder on your computer. Web search and online models are optional, and you can turn them off in Settings.</p>
+        </details>
+        <details>
+          <summary>Lipi is slow on my computer</summary>
+          <p>Pick a smaller model, such as Zeus 3, from the model menu next to the message box. Close other heavy apps, and on a laptop plug in the charger, because battery saving slows Lipi down.</p>
+        </details>
+        <details>
+          <summary>Does Lipi cost anything?</summary>
+          <p>No. Lipi is free during early access, with no limits and no ads.</p>
+        </details>
+
+        <div class="follow" data-social-wrap>
+          <h2>Follow Lipi</h2>
+          <p>News about new versions, and tips for reading and writing with Lipi.</p>
+          <div class="social" data-social data-labels></div>
+        </div>
+
+        <div class="inapp">
+          <b>Found a problem inside the app?</b>
+          <p>In Lipi, click your name at the bottom left and choose <span class="path">Send feedback</span>. It can attach a picture of the screen, which helps us fix it faster.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Lipi. Free during early access.</p>
+      <nav class="social" data-social aria-label="Lipi on social media"></nav>
+      <p><a href="index.html">Home</a> &nbsp; <a href="about.html">About</a> &nbsp; <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var ENDPOINT = 'https://lipi-feedback.projectlipiofficial.workers.dev/feedback';
+    var form = document.getElementById('contact');
+    var email = document.getElementById('email');
+    var msg = document.getElementById('message');
+    var btn = document.getElementById('submit');
+    var alertBox = document.getElementById('alert');
+    var count = document.getElementById('count');
+    var isEmail = function (v) { return /^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(v); };
+
+    // Open the topic from a link such as contact.html?about=problem
+    var about = new URLSearchParams(location.search).get('about');
+    var pick = { question: 'k-q', problem: 'k-p', idea: 'k-i', praise: 'k-r' }[(about || '').toLowerCase()];
+    if (pick) document.getElementById(pick).checked = true;
+
+    msg.addEventListener('input', function () { count.textContent = msg.value.length + ' / 8000'; if (msg.value.trim()) setErr(msg, 'msg-err', ''); });
+    email.addEventListener('input', function () { if (isEmail(email.value.trim())) setErr(email, 'email-err', ''); });
+
+    function setErr(field, id, text) {
+      document.getElementById(id).textContent = text;
+      if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alertBox.textContent = '';
+      var to = email.value.trim(), text = msg.value.trim(), bad = null;
+      if (!isEmail(to)) { setErr(email, 'email-err', to ? 'Check the email address. It should look like name@example.com.' : 'Enter your email so we can reply.'); bad = bad || email; }
+      if (!text) { setErr(msg, 'msg-err', 'Write your message first.'); bad = bad || msg; }
+      if (bad) { bad.focus(); return; }
+
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          kind: form.kind.value,
+          name: document.getElementById('name').value.trim(),
+          replyTo: to,
+          text: text,
+          website: document.getElementById('website').value
+        })
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { d.status = r.status; return d; }); })
+        .then(function (d) {
+          if (!d.ok) throw new Error(d.error || 'The message could not be sent right now. Please try again later.');
+          document.getElementById('sent-to').textContent = to;
+          document.getElementById('form-area').hidden = true;
+          var sent = document.getElementById('sent');
+          sent.hidden = false; sent.classList.add('on'); sent.focus();
+        })
+        .catch(function (err) {
+          var text = err && err.message && err.message !== 'Failed to fetch' && err.message.indexOf('NetworkError') < 0 && err.message.indexOf('Load failed') < 0
+            ? err.message
+            : 'The message could not be sent. Check your internet connection and try again.';
+          alertBox.textContent = text;
+        })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+    });
+
+    document.getElementById('again').addEventListener('click', function () {
+      form.reset(); count.textContent = '0 / 8000';
+      document.getElementById('sent').hidden = true; document.getElementById('sent').classList.remove('on');
+      document.getElementById('form-area').hidden = false; msg.focus();
+    });
+  })();
+  </script>
+  <script src="social.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Lipi</title>
+  <meta name="description" content="Why Lipi exists, what it promises about your files, and the open models and software it is built on." />
+  <script src="theme.js"></script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+    :root {
+      --paper: #fbfbfd; --panel: #ffffff; --soft: #eef1f8; --line: #dfe3ec; --field: #c9cfdc;
+      --text: #15161c; --muted: #565a68; --blue: #2f4c8f; --on-blue: #ffffff;
+      --saffron: #e39b2d; --ok: #2e7d5b; --err: #c43c3c;
+      --sans: 'Mulish', 'Segoe UI', Arial, sans-serif;
+      --lift: 0 18px 40px -18px rgba(27, 44, 87, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --paper: #141519; --panel: #1b1c21; --soft: #22252e; --line: #2e313b; --field: #3a3e4a;
+        --text: #f1f2f5; --muted: #a7abb8; --blue: #9fb3ec; --on-blue: #10131c;
+        --ok: #6cc49b; --err: #f07a7a; --lift: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+      }
+    }
+    :root[data-theme=dark] {
+        --paper: #141519; --panel: #1b1c21; --soft: #22252e; --line: #2e313b; --field: #3a3e4a;
+        --text: #f1f2f5; --muted: #a7abb8; --blue: #9fb3ec; --on-blue: #10131c;
+        --ok: #6cc49b; --err: #f07a7a; --lift: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    }
+
+    .theme { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; padding: 0; flex: none; }
+    .theme:hover { color: var(--text); }
+    .theme svg { width: 18px; height: 18px; }
+    .theme .moon { display: block; } .theme .sun { display: none; }
+    :root[data-theme=dark] .theme .moon { display: none; } :root[data-theme=dark] .theme .sun { display: block; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .theme .moon { display: none; } :root:not([data-theme=light]) .theme .sun { display: block; } }
+    html { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-weight: 900; letter-spacing: -0.03em; margin: 0; }
+    p { margin: 0; }
+
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand svg { width: 28px; height: 28px; }
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { font-weight: 700; font-size: 15px; color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a[aria-current='page'] { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 10px; font: 800 16px/1 var(--sans); text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); cursor: pointer; }
+    .btn.primary { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.small { padding: 9px 15px; font-size: 14px; }
+    .btn[disabled] { opacity: .65; cursor: progress; }
+
+
+    main { padding: 0 0 40px; }
+    .name { padding-top: 80px; padding-bottom: 72px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: center; }
+    .deva { font: 700 clamp(96px, 15vw, 200px)/1 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif; letter-spacing: 0; color: var(--text); margin: 0; position: relative; }
+    .deva .dot { color: var(--saffron); }
+    .name h1 { font-size: clamp(36px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 18px; }
+    .name .lead { font-size: 19px; color: var(--muted); max-width: 32em; }
+    .say { display: inline-flex; gap: 10px; align-items: baseline; margin-top: 22px; color: var(--muted); font-size: 15px; }
+    .say b { color: var(--text); font-size: 17px; }
+
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+    h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.035em; }
+    .prose p { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 36em; }
+    .prose p + p { margin-top: 18px; }
+    .prose p b { color: var(--text); }
+
+    .promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+    .promises li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .promises li:first-child { border-top: 0; padding-top: 0; }
+    .promises svg { width: 26px; height: 26px; color: var(--blue); grid-row: span 2; margin-top: 2px; }
+    .promises b { font-size: 19px; letter-spacing: -0.01em; }
+    .promises span { color: var(--muted); font-size: 16px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    caption { text-align: left; font-weight: 800; font-size: 15px; color: var(--muted); padding-bottom: 10px; }
+    th, td { text-align: left; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    thead th { border-top: 0; font-size: 13px; color: var(--muted); font-weight: 800; padding-top: 0; }
+    td:first-child { font-weight: 800; white-space: nowrap; }
+    td.m { color: var(--muted); }
+    .tables { display: grid; gap: 48px; }
+    .fine { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 44em; }
+
+    .end { padding: 88px 0 64px; text-align: center; border-bottom: 0; }
+    .end h2 { margin-bottom: 12px; }
+    .end p { color: var(--muted); font-size: 18px; margin: 0 auto 28px; max-width: 30em; }
+    .end .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn svg { width: 18px; height: 18px; }
+
+    @media (max-width: 900px) {
+      .name { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; padding-bottom: 56px; }
+      .two { grid-template-columns: 1fr; gap: 28px; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      nav { gap: 18px; }
+      nav a.hide-sm { display: none; }
+      .prose p { font-size: 17px; }
+      .tablewrap { overflow-x: auto; }
+      td:first-child { white-space: normal; }
+    }
+    .social { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .soc { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; border-radius: 8px; padding: 6px; font-weight: 800; font-size: 14px; }
+    .soc svg { width: 20px; height: 20px; flex: none; }
+    a.soc:hover { color: var(--blue); background: var(--soft); }
+    .soc.empty { opacity: .35; }
+    .social[data-labels] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+    .social[data-labels] .soc { padding: 8px 6px; color: var(--text); }
+    .social[data-labels] .soc svg { color: var(--blue); }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+    footer a { color: var(--muted); }
+
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="180 230 664 600">
+      <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
+      <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
+      <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
+      <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
+      <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--blue)" />
+      <circle cx="512" cy="287" r="50" fill="var(--saffron)" />
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark" /></svg>Lipi</a>
+      <nav aria-label="Main">
+        <a href="index.html#try" class="hide-sm">What it does</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+        <button class="theme" type="button" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        <a class="btn primary small" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap name">
+      <p class="deva" lang="hi" aria-hidden="true">लिपि</p>
+      <div>
+        <h1>Lipi means script: the way a language is written down.</h1>
+        <p class="lead">We named it for the people it is made for: readers and writers who spend their days with papers, books and notes. Lipi is an AI assistant that helps with that work and keeps it on your own computer.</p>
+        <p class="say"><b>LIP-ee</b> how to say it</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap two">
+        <h2>Why Lipi exists</h2>
+        <div class="prose">
+          <p>Lipi began with one researcher's problem: hundreds of PDFs, notes in three different apps, and AI tools that wanted every file uploaded to someone else's server before they could help.</p>
+          <p>For a lot of research that isn't acceptable. Field notes, interviews, unpublished chapters and archive scans are not ours to hand over. So Lipi does the work on your own computer. <b>The model runs on your machine, your library stays in a folder you can open, and nothing needs the internet once the model is downloaded.</b></p>
+          <p>It is built for the way scholars actually work: reading closely, citing carefully, and writing long pieces over months. That is why answers point to the page they came from, and why Research checks every citation against its source before showing it to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <h2>What we promise</h2>
+        <ul class="promises">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Your files stay on your computer</b><span>Chats, PDFs, notes and papers are saved in one folder that you control.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>It works offline</b><span>After you download a model once, Lipi answers without an internet connection.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>No account, no ads</b><span>You don't sign up, and Lipi doesn't track what you read or write.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>You decide what goes online</b><span>Web search and online models are optional. Each one has its own switch in Settings.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 7.5c0-1.9 2.2-3 5-3s5 1.1 5 3-2.2 3-5 3-5 1.1-5 3 2.2 3 5 3 5-1.1 5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Free during early access</b><span>No limits while Lipi grows. Any change to pricing will be announced on this page.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <h2>Who makes Lipi</h2>
+        <div class="prose">
+          <p>Lipi is made independently in India, by a researcher who uses it every day for reading and writing. It is not owned by a large company, and it is not funded by advertising.</p>
+          <p>Every message from the <a href="contact.html">Contact page</a> and the Send feedback button in the app is read, and those messages decide what gets built next.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits">
+      <div class="wrap two">
+        <h2>Built on open work</h2>
+        <div class="tables">
+          <div class="tablewrap">
+            <table>
+              <caption>The models, and the open models they are based on</caption>
+              <thead><tr><th scope="col">In Lipi</th><th scope="col">Based on</th><th scope="col">Made by</th></tr></thead>
+              <tbody>
+                <tr><td>Zeus 3</td><td>Gemma 3 1B</td><td class="m">Google</td></tr>
+                <tr><td>Zeus 4</td><td>Gemma 4 E2B</td><td class="m">Google</td></tr>
+                <tr><td>Zeus 4 Pro</td><td>Gemma 4 E4B</td><td class="m">Google</td></tr>
+                <tr><td>Athena</td><td>Phi-4 mini</td><td class="m">Microsoft</td></tr>
+                <tr><td>Apollo</td><td>Llama 3.2 3B</td><td class="m">Meta</td></tr>
+                <tr><td>Hera</td><td>Qwen 3.5 4B</td><td class="m">Alibaba Cloud (Qwen)</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">Each model is used under its own licence and use policy. Lipi gives the models its own names so they are easy to tell apart.</p>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <caption>Open-source software inside Lipi</caption>
+              <tbody>
+                <tr><td>llama.cpp</td><td class="m">Runs the models on your computer</td></tr>
+                <tr><td>PDF.js</td><td class="m">Shows PDF pages, by Mozilla</td></tr>
+                <tr><td>Electron and React</td><td class="m">The desktop app</td></tr>
+                <tr><td>Tiptap and CodeMirror</td><td class="m">The Notebook's paper and LaTeX editors</td></tr>
+                <tr><td>KaTeX</td><td class="m">Maths formulas</td></tr>
+                <tr><td>Lucide</td><td class="m">Icons</td></tr>
+                <tr><td>Mulish</td><td class="m">The typeface, SIL Open Font License</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Try Lipi with your own papers.</h2>
+        <p>It takes a few minutes to install, and your files never leave your computer.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/projectlipi/projectlipi.github.io/releases/latest/download/Lipi-Setup-Windows.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+          <a class="btn" href="https://github.com/projectlipi/projectlipi.github.io/releases/download/v1.34.6/Lipi-1.34.6-mac-arm64.dmg">Download for Mac</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Lipi. Free during early access.</p>
+      <nav class="social" data-social aria-label="Lipi on social media"></nav>
+      <p><a href="index.html">Home</a> &nbsp; <a href="about.html">About</a> &nbsp; <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <script src="social.js"></script>
+</body>
+</html>
