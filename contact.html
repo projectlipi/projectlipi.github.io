@@ -6,7 +6,9 @@
   <title>Contact Lipi</title>
   <meta name="description" content="Ask a question, report a problem or share an idea about Lipi, the private AI assistant for reading, research and writing." />
   <script src="theme.js"></script>
-  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
     @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Mulish'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('fonts/mulish-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
@@ -97,9 +99,12 @@
     .sent svg { width: 56px; height: 56px; margin-bottom: 14px; }
     .sent h2 { font-size: 30px; margin-bottom: 8px; }
     .sent p { color: var(--muted); margin-bottom: 22px; }
-    .sent rect, .sent circle { transform-box: fill-box; transform-origin: center; }
-    .sent.on rect { animation: wave 1s ease-in-out 2; }
-    .sent.on rect:nth-child(2) { animation-delay: .1s } .sent.on rect:nth-child(3) { animation-delay: .2s } .sent.on rect:nth-child(4) { animation-delay: .3s }
+.sent .dot { transform-box: fill-box; transform-origin: center; }
+    .sent.on .arc { stroke-dasharray: 1; animation: lpArc .9s ease-out .35s both; }
+    .sent.on .dot { animation: lpDot .45s cubic-bezier(.3,1.6,.5,1) both; } .sent.on .dot:last-child { animation-delay: .15s; }
+    @keyframes lpArc { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes lpDot { from { transform: translateY(-14px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .sent.on .arc, .sent.on .dot { animation: none; } }
 
     /* Quick answers */
     aside { position: sticky; top: 96px; }
@@ -159,13 +164,8 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="mark" viewBox="180 230 664 600">
-      <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
-      <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
-      <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
-      <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
-      <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--blue)" />
-      <circle cx="512" cy="287" r="50" fill="var(--saffron)" />
+    <symbol id="mark" viewBox="12 8 78 82">
+      <path d="M46 44V84M20 24V64M33 44V64M82 44V64" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/><circle cx="58" cy="54" r="11" fill="none" stroke="currentColor" stroke-width="8.5"/><path class="arc" pathLength="1" d="M33 31Q57.5 6 82 31" fill="none" stroke="#F4A23B" stroke-width="3.6" stroke-linecap="round"/><circle class="dot" cx="33" cy="31" r="5.6" fill="#F4A23B"/><circle class="dot" cx="82" cy="31" r="5.6" fill="#F4A23B"/>
     </symbol>
   </svg>
 
@@ -235,13 +235,8 @@
         </div>
 
         <div class="sent" id="sent" hidden tabindex="-1">
-          <svg viewBox="180 230 664 600" aria-hidden="true">
-            <rect x="230" y="415" width="84" height="168" rx="42" fill="currentColor" />
-            <rect x="350" y="325" width="84" height="348" rx="42" fill="currentColor" />
-            <rect x="590" y="285" width="84" height="428" rx="42" fill="currentColor" />
-            <rect x="710" y="395" width="84" height="208" rx="42" fill="currentColor" />
-            <rect x="470" y="385" width="84" height="404" rx="42" fill="var(--blue)" />
-            <circle cx="512" cy="287" r="50" fill="var(--saffron)" />
+          <svg viewBox="12 8 78 82" aria-hidden="true">
+            <path d="M46 44V84M20 24V64M33 44V64M82 44V64" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/><circle cx="58" cy="54" r="11" fill="none" stroke="currentColor" stroke-width="8.5"/><path class="arc" pathLength="1" d="M33 31Q57.5 6 82 31" fill="none" stroke="#F4A23B" stroke-width="3.6" stroke-linecap="round"/><circle class="dot" cx="33" cy="31" r="5.6" fill="#F4A23B"/><circle class="dot" cx="82" cy="31" r="5.6" fill="#F4A23B"/>
           </svg>
           <h2>Message sent</h2>
           <p>Thank you. We will reply to <b id="sent-to"></b>. If you don't see a reply, check your spam folder.</p>
