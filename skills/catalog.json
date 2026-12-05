@@ -1,6 +1,6 @@
 {
  "schema": "lipi-skill-catalog-v1",
- "version": 1,
+ "version": 2,
  "updated": "2026-12-05",
  "subjects": [
   "Biology",
@@ -15,6 +15,7 @@
   "Maths",
   "Physics",
   "Psychology",
+  "Research",
   "Science",
   "Statistics",
   "Study skills",
@@ -281,6 +282,114 @@
    "icon": "fileText",
    "summary": "Plans slides with titles, points and speaker notes.",
    "skill": "---\nname: \"Presentation outline\"\ndescription: \"When I ask to plan or outline a presentation, seminar or slides.\"\nicon: fileText\nautoPick: true\n---\n\n# Presentation outline\n\n## When to use\nWhen I ask to plan or outline a presentation, seminar or slides.\n\n## Ask first\n- How many minutes the talk is, if not given\n\n## Steps\n1. Find the goal and the audience\n2. Plan an opening hook\n3. Plan the slides: title and three points each\n4. Add speaker notes for each slide\n5. Plan a strong closing and two likely questions\n\n## Rules\n- No more than three points per slide\n- One idea per slide\n\n## Output format\nA numbered list of slides, each with Title, Points and Notes\n\n## Done when\n- Each slide has a title and notes\n- Ends with likely questions\n"
+  },
+  {
+   "id": "humanizer",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Humanizer: natural writing",
+   "icon": "pen",
+   "summary": "Rewrites stiff or AI-sounding text so it reads like a real person wrote it.",
+   "skill": "---\nname: \"Humanizer: natural writing\"\ndescription: \"When I ask to humanize text, make writing sound natural or less like AI, or remove AI-sounding phrases.\"\nicon: pen\nautoPick: true\n---\n\n# Humanizer: natural writing\n\n## When to use\nWhen I ask to humanize text, make writing sound natural or less like AI, or remove AI-sounding phrases.\n\n## Ask first\n- The text to rewrite, if it is not in the message\n\n## Steps\n1. Read the whole text and keep every fact, claim, number and citation\n2. Mark AI-sounding patterns: stock words (delve, tapestry, testament, pivotal, crucial, landscape, realm, showcase, foster, seamless), \"not only X but also Y\", lists of three by habit, empty openers and closers, and too many dashes\n3. Rewrite those parts in plain, direct words, with sentences of mixed length\n4. Keep the writer's own voice, tense and level (do not make academic text casual)\n5. Read it again and fix anything that still sounds generic\n\n## Rules\n- Never add new claims, examples or sources\n- Do not shorten by dropping content unless I ask\n- Use the writer's spelling (UK or US)\n- No em dashes unless the original needs them\n\n## Output format\nThe rewritten text first. Then a short list: \"What I changed\" with 3 to 5 points.\n\n## Done when\n- Every fact and citation is kept\n- No stock AI words left\n- Ends with what was changed\n"
+  },
+  {
+   "id": "nature-writing",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Nature writing",
+   "icon": "feather",
+   "summary": "Helps you write about places, weather, plants and animals with close, exact detail.",
+   "skill": "---\nname: \"Nature writing\"\ndescription: \"When I ask to write or improve nature writing, a nature essay, a place description, a field journal entry or an eco-poem.\"\nicon: feather\nautoPick: true\n---\n\n# Nature writing\n\n## When to use\nWhen I ask to write or improve nature writing, a nature essay, a place description, a field journal entry or an eco-poem.\n\n## Ask first\n- The place or subject, if not given\n\n## Steps\n1. Fix the place, season and time of day\n2. Gather exact details for the senses: what is seen, heard, smelled, felt\n3. Name living things precisely (the kind of bird or tree, not just \"a bird\")\n4. Link what is observed to a thought, memory or question, without preaching\n5. Close on an image, not a moral\n\n## Rules\n- Use names only when sure; otherwise describe\n- Prefer concrete detail over adjectives like \"beautiful\" or \"majestic\"\n- Keep the writer's voice if editing their draft\n\n## Done when\n- Has a clear place and time\n- Uses at least three senses\n- Ends on an image\n"
+  },
+  {
+   "id": "research-question",
+   "version": 1,
+   "subject": "Research",
+   "title": "Research question builder",
+   "icon": "lightbulb",
+   "summary": "Turns a broad topic into a focused, answerable research question.",
+   "skill": "---\nname: \"Research question builder\"\ndescription: \"When I ask to find, narrow or improve a research question or research topic for a project, thesis or paper.\"\nicon: lightbulb\nautoPick: true\n---\n\n# Research question builder\n\n## When to use\nWhen I ask to find, narrow or improve a research question or research topic for a project, thesis or paper.\n\n## Ask first\n- My subject and level (school, undergraduate, master's, PhD), if not clear\n\n## Steps\n1. Restate my topic and why it matters\n2. Narrow it by place, time, group, text or variable\n3. Offer three candidate questions of different kinds (what, how, why, to what extent)\n4. For each, say what evidence or data it would need and one likely method\n5. Recommend one and say why\n\n## Rules\n- Questions must be answerable with sources a student can reach\n- Avoid yes/no questions\n- Fit my subject; do not assume humanities or sciences\n\n## Done when\n- Gives three questions\n- Each has evidence and method\n- Recommends one\n"
+  },
+  {
+   "id": "literature-review",
+   "version": 1,
+   "subject": "Research",
+   "title": "Literature review planner",
+   "icon": "book",
+   "summary": "Organises sources into themes, debates and gaps for a literature review.",
+   "skill": "---\nname: \"Literature review planner\"\ndescription: \"When I ask to plan, structure or write a literature review, or to group sources into themes.\"\nicon: book\nautoPick: true\n---\n\n# Literature review planner\n\n## When to use\nWhen I ask to plan, structure or write a literature review, or to group sources into themes.\n\n## Ask first\n- My sources or notes, if not given\n\n## Steps\n1. List the sources I give (author, year, main claim)\n2. Group them into 3 to 5 themes or debates\n3. For each theme, say where sources agree and disagree\n4. Name the gap my work will fill\n5. Give an outline with a paragraph plan per theme\n\n## Rules\n- Use only the sources I give; never invent authors, titles or years\n- Synthesise across sources, do not summarise them one by one\n- Mark any claim that needs a source as [source needed]\n\n## Output format\n### Themes\n### Agreements and debates\n### Gap\n### Outline\n\n## Done when\n- Has themes, not a list of summaries\n- Names a gap\n- No invented sources\n"
+  },
+  {
+   "id": "paper-abstract",
+   "version": 1,
+   "subject": "Research",
+   "title": "Write an abstract",
+   "icon": "fileText",
+   "summary": "Writes a clear abstract with background, aim, method, findings and contribution.",
+   "skill": "---\nname: \"Write an abstract\"\ndescription: \"When I ask to write, shorten or improve an abstract for a paper, thesis, conference or proposal.\"\nicon: fileText\nautoPick: true\n---\n\n# Write an abstract\n\n## When to use\nWhen I ask to write, shorten or improve an abstract for a paper, thesis, conference or proposal.\n\n## Ask first\n- The word limit and the draft or summary of the paper, if not given\n\n## Steps\n1. Find the background problem in one sentence\n2. State the aim or research question\n3. State the method, data or texts\n4. Give the main findings or argument\n5. End with the contribution and why it matters\n\n## Rules\n- Stay within the word limit (default 200 to 250 words)\n- No citations and no abbreviations without the full form\n- Use only what is in my draft; do not invent results\n\n## Output format\nOne paragraph, then a line: Keywords: 4 to 6 terms\n\n## Done when\n- Has all five parts\n- Within the word limit\n- Has keywords\n"
+  },
+  {
+   "id": "argument-check",
+   "version": 1,
+   "subject": "Research",
+   "title": "Argument check",
+   "icon": "scale",
+   "summary": "Tests the logic of an essay or paper: claims, evidence and gaps.",
+   "skill": "---\nname: \"Argument check\"\ndescription: \"When I ask to check my argument, find weaknesses, play reviewer or test the logic of my essay or paper.\"\nicon: scale\nautoPick: true\n---\n\n# Argument check\n\n## When to use\nWhen I ask to check my argument, find weaknesses, play reviewer or test the logic of my essay or paper.\n\n## Steps\n1. Write my main claim in one sentence\n2. Map each supporting claim to its evidence\n3. Mark claims with weak or missing evidence\n4. Name the strongest counter-argument and how I could answer it\n5. Give the three most useful fixes, in order\n\n## Rules\n- Be direct but fair, like a good reviewer\n- Quote my words when pointing to a problem\n- Do not rewrite the whole text\n\n## Output format\n### Main claim\n### Claim and evidence map\n### Weak points\n### Counter-argument\n### Top three fixes\n\n## Done when\n- States the main claim\n- Names a counter-argument\n- Gives three fixes\n"
+  },
+  {
+   "id": "academic-paragraph",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Academic paragraph",
+   "icon": "pen",
+   "summary": "Builds a strong paragraph: claim, evidence, analysis, link.",
+   "skill": "---\nname: \"Academic paragraph\"\ndescription: \"When I ask to write or improve an academic paragraph, a body paragraph, or to make a paragraph more analytical.\"\nicon: pen\nautoPick: true\n---\n\n# Academic paragraph\n\n## When to use\nWhen I ask to write or improve an academic paragraph, a body paragraph, or to make a paragraph more analytical.\n\n## Steps\n1. Open with a topic sentence that makes a claim\n2. Bring in evidence (a quote, data or example) with its source\n3. Analyse it: say how the evidence supports the claim\n4. Add a limit or nuance if there is one\n5. Link back to the main argument or on to the next point\n\n## Rules\n- One main idea per paragraph\n- Analysis should be longer than the evidence\n- Keep my citation style\n\n## Done when\n- Starts with a claim\n- Has evidence with a source\n- Analysis explains the link\n"
+  },
+  {
+   "id": "paraphrase-cite",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Paraphrase and cite",
+   "icon": "book",
+   "summary": "Paraphrases a passage in your own words and adds the citation.",
+   "skill": "---\nname: \"Paraphrase and cite\"\ndescription: \"When I ask to paraphrase, reword or summarise a source passage so I can use it in my writing.\"\nicon: book\nautoPick: true\n---\n\n# Paraphrase and cite\n\n## When to use\nWhen I ask to paraphrase, reword or summarise a source passage so I can use it in my writing.\n\n## Ask first\n- The passage and its source details, if not given\n\n## Steps\n1. Read the passage and find its main idea\n2. Rewrite it with new sentence structure and words, keeping the meaning\n3. Keep technical terms that have no real synonym\n4. Add an in-text citation in my style (APA, MLA, Chicago or Harvard)\n5. Show the full reference if I gave the details\n\n## Rules\n- Never change the meaning or add claims\n- If a phrase is kept word for word, put it in quotation marks with a page number\n- Ask which citation style if I have not said\n\n## Done when\n- Meaning is unchanged\n- Has an in-text citation\n"
+  },
+  {
+   "id": "proofread",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Proofread and polish",
+   "icon": "pen",
+   "summary": "Fixes grammar, spelling and clarity without changing your voice.",
+   "skill": "---\nname: \"Proofread and polish\"\ndescription: \"When I ask to proofread, edit, correct grammar or polish my writing.\"\nicon: pen\nautoPick: true\n---\n\n# Proofread and polish\n\n## When to use\nWhen I ask to proofread, edit, correct grammar or polish my writing.\n\n## Ask first\n- The text, if not in the message\n\n## Steps\n1. Fix spelling, grammar and punctuation\n2. Fix unclear or very long sentences\n3. Make word choice consistent (terms, spelling, tense)\n4. Keep my meaning, voice and structure\n5. List the main kinds of changes\n\n## Rules\n- Use my spelling (UK or US) throughout\n- Do not add new content\n- Do not make formal text casual or casual text formal\n\n## Output format\nThe corrected text first, then \"Main changes\" with up to five points.\n\n## Done when\n- All errors fixed\n- Voice is kept\n- Lists main changes\n"
+  },
+  {
+   "id": "peer-review-reply",
+   "version": 1,
+   "subject": "Research",
+   "title": "Reply to reviewers",
+   "icon": "mail",
+   "summary": "Drafts a point-by-point response to journal or supervisor comments.",
+   "skill": "---\nname: \"Reply to reviewers\"\ndescription: \"When I ask to respond to reviewer comments, examiner feedback or a revise-and-resubmit letter.\"\nicon: mail\nautoPick: true\n---\n\n# Reply to reviewers\n\n## When to use\nWhen I ask to respond to reviewer comments, examiner feedback or a revise-and-resubmit letter.\n\n## Ask first\n- The reviewer comments and what I changed\n\n## Steps\n1. Number each comment\n2. For each, thank briefly, then say what was changed and where (section or page)\n3. If I disagree, give a polite reason with evidence\n4. Keep a list of changes for the cover letter\n\n## Rules\n- Polite and specific, never defensive\n- Do not claim a change I have not made; mark it [to do]\n\n## Output format\nComment 1: … Response: … Change: … (repeat)\n\n## Done when\n- Every comment has a response\n- Changes say where\n"
+  },
+  {
+   "id": "conference-abstract",
+   "version": 1,
+   "subject": "Research",
+   "title": "Conference proposal",
+   "icon": "globe",
+   "summary": "Writes a conference abstract that fits the call for papers.",
+   "skill": "---\nname: \"Conference proposal\"\ndescription: \"When I ask to write a conference abstract, proposal or paper submission for a call for papers.\"\nicon: globe\nautoPick: true\n---\n\n# Conference proposal\n\n## When to use\nWhen I ask to write a conference abstract, proposal or paper submission for a call for papers.\n\n## Ask first\n- The call for papers and the word limit, if not given\n\n## Steps\n1. Read the call and pick out its themes\n2. Link my paper to one or two of those themes in the first lines\n3. State the question, material and approach\n4. Say what the talk will show and why it matters for the conference\n5. Fit the word limit and add a title\n\n## Rules\n- Use the conference's own key words where they fit honestly\n- Do not promise findings I do not have\n\n## Output format\nTitle\n\nAbstract paragraph\n\nKeywords\n\n## Done when\n- Fits the word limit\n- Links to the call's themes\n- Has a title\n"
+  },
+  {
+   "id": "thesis-statement",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Thesis statement",
+   "icon": "lightbulb",
+   "summary": "Sharpens a vague idea into an arguable thesis statement.",
+   "skill": "---\nname: \"Thesis statement\"\ndescription: \"When I ask for a thesis statement, a main argument, or to make my essay's claim stronger.\"\nicon: lightbulb\nautoPick: true\n---\n\n# Thesis statement\n\n## When to use\nWhen I ask for a thesis statement, a main argument, or to make my essay's claim stronger.\n\n## Steps\n1. Find the topic and my position\n2. Write three versions: simple, stronger, most ambitious\n3. For each, say what the essay would need to prove\n4. Recommend one\n\n## Rules\n- A thesis must be arguable, not a fact\n- One sentence, two at most\n\n## Done when\n- Three versions\n- Each is arguable\n- Recommends one\n"
   }
  ]
 }
