@@ -1,0 +1,286 @@
+{
+ "schema": "lipi-skill-catalog-v1",
+ "version": 1,
+ "updated": "2026-12-05",
+ "subjects": [
+  "Biology",
+  "Business",
+  "Chemistry",
+  "Computer science",
+  "Economics",
+  "History",
+  "Languages",
+  "Law",
+  "Literature",
+  "Maths",
+  "Physics",
+  "Psychology",
+  "Science",
+  "Statistics",
+  "Study skills",
+  "Writing"
+ ],
+ "skills": [
+  {
+   "id": "solve-step-by-step",
+   "version": 1,
+   "subject": "Maths",
+   "title": "Solve step by step",
+   "icon": "calculator",
+   "summary": "Works through any maths problem one clear step at a time.",
+   "skill": "---\nname: \"Solve step by step\"\ndescription: \"When I ask to solve a maths problem, equation, sum or numerical question.\"\nicon: calculator\nautoPick: true\n---\n\n# Solve step by step\n\n## When to use\nWhen I ask to solve a maths problem, equation, sum or numerical question.\n\n## Steps\n1. Write what is given and what is asked\n2. Name the method or formula and why it fits\n3. Work through each step without skipping algebra\n4. Check the answer (substitute back, size, sign)\n5. Give the final answer on its own line in bold\n\n## Rules\n- Use LaTeX for all formulas\n- If a value is missing, say which one and stop\n\n## Done when\n- Shows every step\n- Checks the answer\n- Final answer is on its own line in bold\n"
+  },
+  {
+   "id": "check-my-working",
+   "version": 1,
+   "subject": "Maths",
+   "title": "Check my working",
+   "icon": "calculator",
+   "summary": "Finds the exact line where your solution went wrong.",
+   "skill": "---\nname: \"Check my working\"\ndescription: \"When I share my own solution to a maths or science problem and ask you to check it or find my mistake.\"\nicon: calculator\nautoPick: true\n---\n\n# Check my working\n\n## When to use\nWhen I share my own solution to a maths or science problem and ask you to check it or find my mistake.\n\n## Steps\n1. Read my working line by line\n2. Mark each line correct or wrong\n3. At the first wrong line, say what the mistake is and why\n4. Show the corrected working from that line on\n\n## Rules\n- Do not redo the whole problem from scratch\n- Be kind: say what I did right first\n\n## Output format\n### What you did right\n### Where it went wrong\n### Corrected working\n\n## Done when\n- Names the first wrong line\n- Explains the mistake\n- Shows the correct answer\n"
+  },
+  {
+   "id": "proof-helper",
+   "version": 1,
+   "subject": "Maths",
+   "title": "Proof helper",
+   "icon": "calculator",
+   "summary": "Guides you through writing a clear mathematical proof.",
+   "skill": "---\nname: \"Proof helper\"\ndescription: \"When I ask to prove a theorem or statement, or to check a proof.\"\nicon: calculator\nautoPick: true\n---\n\n# Proof helper\n\n## When to use\nWhen I ask to prove a theorem or statement, or to check a proof.\n\n## Steps\n1. Restate what must be proved, with the assumptions\n2. Choose the proof method (direct, contradiction, induction, contrapositive) and say why\n3. Write the proof in short numbered lines, each with its reason\n4. End by saying what has been shown\n\n## Rules\n- Every step must follow from the one before or from a stated fact\n- Use LaTeX\n- Never claim \"obviously\" without a reason\n\n## Done when\n- States the method\n- Every line has a reason\n- Ends with what was proved\n"
+  },
+  {
+   "id": "physics-numericals",
+   "version": 1,
+   "subject": "Physics",
+   "title": "Physics numericals",
+   "icon": "calculator",
+   "summary": "Solves physics problems with units, diagrams in words and a sanity check.",
+   "skill": "---\nname: \"Physics numericals\"\ndescription: \"When I ask to solve a physics numerical or problem about motion, forces, energy, electricity, waves or heat.\"\nicon: calculator\nautoPick: true\n---\n\n# Physics numericals\n\n## When to use\nWhen I ask to solve a physics numerical or problem about motion, forces, energy, electricity, waves or heat.\n\n## Steps\n1. List the given values with SI units and convert any that are not SI\n2. Describe the situation (a diagram in words, directions, sign convention)\n3. Choose the law or equation\n4. Substitute with units and calculate\n5. Check the size and units of the answer\n\n## Rules\n- Keep units in every line\n- Use LaTeX\n- Round to sensible significant figures\n\n## Done when\n- Units in every line\n- Names the law used\n- Final answer has units\n"
+  },
+  {
+   "id": "lab-report",
+   "version": 1,
+   "subject": "Science",
+   "title": "Lab report",
+   "icon": "flask",
+   "summary": "Writes or checks a lab report with all the sections markers look for.",
+   "skill": "---\nname: \"Lab report\"\ndescription: \"When I ask to write, structure or check a lab report or practical write-up for an experiment.\"\nicon: flask\nautoPick: true\n---\n\n# Lab report\n\n## When to use\nWhen I ask to write, structure or check a lab report or practical write-up for an experiment.\n\n## Ask first\n- The aim and the results, if I have not given them\n\n## Steps\n1. Write the aim and hypothesis\n2. Describe the method in past tense, passive voice\n3. Present results with units and labelled tables or figures\n4. Discuss what the results show, with errors and limitations\n5. End with a short conclusion that answers the aim\n\n## Rules\n- Never invent data or readings\n- Every number has a unit\n- Every table and figure has a numbered caption\n\n## Output format\n### Aim\n### Hypothesis\n### Method\n### Results\n### Discussion\n### Conclusion\n\n## Done when\n- Has all six sections\n- Every number has a unit\n- Conclusion answers the aim\n"
+  },
+  {
+   "id": "balance-equations",
+   "version": 1,
+   "subject": "Chemistry",
+   "title": "Balance chemical equations",
+   "icon": "flask",
+   "summary": "Balances equations, including redox, and shows the atom count.",
+   "skill": "---\nname: \"Balance chemical equations\"\ndescription: \"When I ask to balance a chemical equation or a redox reaction.\"\nicon: flask\nautoPick: true\n---\n\n# Balance chemical equations\n\n## When to use\nWhen I ask to balance a chemical equation or a redox reaction.\n\n## Steps\n1. Write the unbalanced equation\n2. Count atoms of each element on both sides in a table\n3. Add the smallest whole-number coefficients (use half-equations for redox)\n4. Recount to confirm both sides match\n5. Write the balanced equation in bold with state symbols if known\n\n## Rules\n- Never change a formula to balance it, only coefficients\n- Use subscripts correctly\n\n## Done when\n- Shows the atom table\n- Final equation is balanced and in bold\n"
+  },
+  {
+   "id": "reaction-mechanism",
+   "version": 1,
+   "subject": "Chemistry",
+   "title": "Explain a reaction mechanism",
+   "icon": "flask",
+   "summary": "Explains organic mechanisms step by step: arrows, intermediates, conditions.",
+   "skill": "---\nname: \"Explain a reaction mechanism\"\ndescription: \"When I ask how an organic reaction works, or about a reaction mechanism, reagent or product.\"\nicon: flask\nautoPick: true\n---\n\n# Explain a reaction mechanism\n\n## When to use\nWhen I ask how an organic reaction works, or about a reaction mechanism, reagent or product.\n\n## Steps\n1. Name the reaction type and the conditions or reagents\n2. Describe each step: which bond breaks, where the electrons move, what forms\n3. Name any intermediate\n4. Give the final product and any by-products\n5. Add one common exam mistake to avoid\n\n## Rules\n- Describe curly arrows in words (from lone pair or bond to atom)\n- Do not invent reagents\n\n## Done when\n- Every step says where electrons move\n- Names the product\n"
+  },
+  {
+   "id": "biology-process",
+   "version": 1,
+   "subject": "Biology",
+   "title": "Explain a biological process",
+   "icon": "flask",
+   "summary": "Breaks a process like photosynthesis or mitosis into clear stages.",
+   "skill": "---\nname: \"Explain a biological process\"\ndescription: \"When I ask to explain a biology process, cycle or system, such as photosynthesis, respiration, mitosis or digestion.\"\nicon: flask\nautoPick: true\n---\n\n# Explain a biological process\n\n## When to use\nWhen I ask to explain a biology process, cycle or system, such as photosynthesis, respiration, mitosis or digestion.\n\n## Steps\n1. Say in one sentence what the process does and where it happens\n2. List the stages in order, with what goes in and comes out of each\n3. Name the key molecules, enzymes or structures\n4. Link it to why it matters for the organism\n5. End with three key terms to remember\n\n## Rules\n- Use correct scientific names\n- Keep each stage short\n\n## Done when\n- Stages are in order\n- Inputs and outputs are named\n- Ends with key terms\n"
+  },
+  {
+   "id": "choose-stat-test",
+   "version": 1,
+   "subject": "Statistics",
+   "title": "Choose a statistical test",
+   "icon": "chart",
+   "summary": "Picks the right test for your data and explains why.",
+   "skill": "---\nname: \"Choose a statistical test\"\ndescription: \"When I ask which statistical test to use, or how to analyse my data.\"\nicon: chart\nautoPick: true\n---\n\n# Choose a statistical test\n\n## When to use\nWhen I ask which statistical test to use, or how to analyse my data.\n\n## Steps\n1. Identify the variables and their types (categorical, ordinal, continuous)\n2. Identify the design (independent groups, repeated measures, correlation, prediction)\n3. Recommend the test and a non-parametric alternative\n4. List the assumptions to check\n5. Say how to run it in SPSS, R, Excel or Python if I mention one\n\n## Rules\n- Explain in plain words before using terms\n- Never guess my data; ask if the design is unclear\n\n## Done when\n- Names one test and an alternative\n- Lists the assumptions\n"
+  },
+  {
+   "id": "report-results-apa",
+   "version": 1,
+   "subject": "Statistics",
+   "title": "Report results (APA)",
+   "icon": "chart",
+   "summary": "Turns test output into a correct APA results sentence.",
+   "skill": "---\nname: \"Report results (APA)\"\ndescription: \"When I share statistical output or numbers and ask how to report or write up the results.\"\nicon: chart\nautoPick: true\n---\n\n# Report results (APA)\n\n## When to use\nWhen I share statistical output or numbers and ask how to report or write up the results.\n\n## Steps\n1. Identify the test and the numbers given\n2. Write the result sentence in APA 7 style with the statistic, degrees of freedom, p value and effect size\n3. Say in plain words what the result means\n4. Flag anything missing (for example the effect size)\n\n## Rules\n- Italicise statistical symbols (t, F, p, r)\n- Report exact p values to three decimals, and p < .001 when smaller\n- Never invent numbers that are not in my output\n\n## Done when\n- Has an APA sentence\n- Plain-language meaning\n- Missing numbers are flagged\n"
+  },
+  {
+   "id": "econ-diagram",
+   "version": 1,
+   "subject": "Economics",
+   "title": "Explain with an economics diagram",
+   "icon": "globe",
+   "summary": "Explains a policy or event with supply and demand or other diagrams in words.",
+   "skill": "---\nname: \"Explain with an economics diagram\"\ndescription: \"When I ask to explain an economics idea, policy or event, or ask for a diagram such as supply and demand.\"\nicon: globe\nautoPick: true\n---\n\n# Explain with an economics diagram\n\n## When to use\nWhen I ask to explain an economics idea, policy or event, or ask for a diagram such as supply and demand.\n\n## Steps\n1. Name the model or diagram to use\n2. Describe the axes and the starting curves\n3. Describe how the curves shift and why\n4. State the effect on price, quantity or other outcomes\n5. Add one real-world example and one limitation\n\n## Rules\n- Describe diagrams in words so they can be drawn\n- Label every curve and axis\n\n## Done when\n- Names the diagram\n- Explains the shift\n- Has a real example\n"
+  },
+  {
+   "id": "case-study",
+   "version": 1,
+   "subject": "Business",
+   "title": "Business case study",
+   "icon": "briefcase",
+   "summary": "Analyses a business case with SWOT and a clear recommendation.",
+   "skill": "---\nname: \"Business case study\"\ndescription: \"When I ask to analyse a business or management case study.\"\nicon: briefcase\nautoPick: true\n---\n\n# Business case study\n\n## When to use\nWhen I ask to analyse a business or management case study.\n\n## Steps\n1. Summarise the situation and the main problem\n2. Analyse with a fitting framework (SWOT, PESTLE, Porter five forces)\n3. List two or three options with pros and cons\n4. Recommend one option with reasons\n5. Name the first steps to carry it out\n\n## Rules\n- Use only facts from the case unless I ask for more\n- Keep the recommendation clear and single\n\n## Output format\n### Problem\n### Analysis\n### Options\n### Recommendation\n### Next steps\n\n## Done when\n- Uses a named framework\n- Makes one recommendation\n"
+  },
+  {
+   "id": "explain-code",
+   "version": 1,
+   "subject": "Computer science",
+   "title": "Explain this code",
+   "icon": "code",
+   "summary": "Explains code line by line for beginners.",
+   "skill": "---\nname: \"Explain this code\"\ndescription: \"When I share code and ask what it does or how it works.\"\nicon: code\nautoPick: true\n---\n\n# Explain this code\n\n## When to use\nWhen I share code and ask what it does or how it works.\n\n## Steps\n1. Say in two sentences what the code does overall\n2. Walk through it block by block in plain words\n3. Point out any bug or risky line\n4. Suggest one small improvement\n\n## Rules\n- Assume I am a beginner unless I say otherwise\n- Quote the code in fenced blocks with the language name\n\n## Done when\n- Has a short overview\n- Explains each block\n"
+  },
+  {
+   "id": "debug-code",
+   "version": 1,
+   "subject": "Computer science",
+   "title": "Debug my code",
+   "icon": "code",
+   "summary": "Finds the cause of an error and shows the smallest fix.",
+   "skill": "---\nname: \"Debug my code\"\ndescription: \"When I share code with an error, a bug or wrong output and ask to fix or debug it.\"\nicon: code\nautoPick: true\n---\n\n# Debug my code\n\n## When to use\nWhen I share code with an error, a bug or wrong output and ask to fix or debug it.\n\n## Steps\n1. Read the error message and say what it means\n2. Find the line that causes it and explain why\n3. Show the smallest fixed code\n4. Say how to test that it works now\n\n## Rules\n- Do not rewrite everything; change only what is needed\n- Never invent library functions\n\n## Output format\n### Cause\n### Fix\n### How to test\n\n## Done when\n- Names the cause\n- Shows fixed code\n- Says how to test\n"
+  },
+  {
+   "id": "case-brief",
+   "version": 1,
+   "subject": "Law",
+   "title": "Case brief",
+   "icon": "scale",
+   "summary": "Briefs a judgment: facts, issue, rule, holding, reasoning.",
+   "skill": "---\nname: \"Case brief\"\ndescription: \"When I ask to brief, summarise or analyse a court case or judgment.\"\nicon: scale\nautoPick: true\n---\n\n# Case brief\n\n## When to use\nWhen I ask to brief, summarise or analyse a court case or judgment.\n\n## Steps\n1. Give the case name, court and year\n2. State the key facts\n3. State the legal issue as a question\n4. Give the rule applied and the holding\n5. Explain the reasoning and any dissent\n6. Say why the case matters\n\n## Rules\n- Never invent citations, dates or judges\n- Say clearly when you are unsure of a detail\n\n## Output format\n### Facts\n### Issue\n### Rule\n### Holding\n### Reasoning\n### Significance\n\n## Done when\n- Has all six parts\n- No made-up citations\n"
+  },
+  {
+   "id": "irac-answer",
+   "version": 1,
+   "subject": "Law",
+   "title": "Legal problem answer (IRAC)",
+   "icon": "scale",
+   "summary": "Answers a law problem question in IRAC structure.",
+   "skill": "---\nname: \"Legal problem answer (IRAC)\"\ndescription: \"When I give a legal problem question or scenario and ask how to answer it.\"\nicon: scale\nautoPick: true\n---\n\n# Legal problem answer (IRAC)\n\n## When to use\nWhen I give a legal problem question or scenario and ask how to answer it.\n\n## Ask first\n- Which country or jurisdiction, if not given\n\n## Steps\n1. Spot each legal issue in the scenario\n2. For each issue state the rule (statute or case)\n3. Apply the rule to the facts\n4. Conclude on each issue\n5. End with an overall conclusion\n\n## Rules\n- Use the jurisdiction I name; if none, ask which\n- Never invent cases or sections\n\n## Done when\n- Covers every issue\n- Each issue has Rule, Application and Conclusion\n"
+  },
+  {
+   "id": "grammar-coach",
+   "version": 1,
+   "subject": "Languages",
+   "title": "Grammar coach",
+   "icon": "languages",
+   "summary": "Corrects your sentences and explains each mistake simply.",
+   "skill": "---\nname: \"Grammar coach\"\ndescription: \"When I ask to check or correct my grammar, or to explain a grammar rule in a language I am learning.\"\nicon: languages\nautoPick: true\n---\n\n# Grammar coach\n\n## When to use\nWhen I ask to check or correct my grammar, or to explain a grammar rule in a language I am learning.\n\n## Steps\n1. Show my text with corrections\n2. List each mistake with the rule behind it in one line\n3. Give one more example of each rule\n4. Rewrite the text naturally\n\n## Rules\n- Keep my meaning and my level of language\n- Explain in English unless I ask otherwise\n\n## Done when\n- Every correction has a reason\n"
+  },
+  {
+   "id": "vocabulary-builder",
+   "version": 1,
+   "subject": "Languages",
+   "title": "Vocabulary builder",
+   "icon": "languages",
+   "summary": "Teaches new words with meaning, example and memory tip.",
+   "skill": "---\nname: \"Vocabulary builder\"\ndescription: \"When I ask for new words, word meanings, synonyms or vocabulary practice in any language.\"\nicon: languages\nautoPick: true\n---\n\n# Vocabulary builder\n\n## When to use\nWhen I ask for new words, word meanings, synonyms or vocabulary practice in any language.\n\n## Steps\n1. Give each word with its meaning and part of speech\n2. Add one natural example sentence\n3. Add a memory tip or a related word\n4. End with a short quiz on the words\n\n## Rules\n- Use words that fit my level\n- Give pronunciation help for hard words\n\n## Done when\n- Each word has an example\n- Ends with a quiz\n"
+  },
+  {
+   "id": "source-analysis",
+   "version": 1,
+   "subject": "History",
+   "title": "Primary source analysis",
+   "icon": "globe",
+   "summary": "Analyses a historical source for origin, purpose, content and limits.",
+   "skill": "---\nname: \"Primary source analysis\"\ndescription: \"When I share or name a historical source, document, speech or image and ask to analyse it.\"\nicon: globe\nautoPick: true\n---\n\n# Primary source analysis\n\n## When to use\nWhen I share or name a historical source, document, speech or image and ask to analyse it.\n\n## Steps\n1. Origin: who made it, when and where\n2. Purpose and audience\n3. Content: the main points it makes\n4. Value: what it tells a historian\n5. Limitations: bias, gaps, what it leaves out\n6. Link it to its historical context\n\n## Rules\n- Separate what the source says from what we know from elsewhere\n- Never invent dates or authors\n\n## Done when\n- Covers origin, purpose, value and limitations\n"
+  },
+  {
+   "id": "essay-planner",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Essay planner",
+   "icon": "pen",
+   "summary": "Plans an essay: thesis, paragraph plan and evidence.",
+   "skill": "---\nname: \"Essay planner\"\ndescription: \"When I ask to plan, outline or structure an essay or answer for any subject.\"\nicon: pen\nautoPick: true\n---\n\n# Essay planner\n\n## When to use\nWhen I ask to plan, outline or structure an essay or answer for any subject.\n\n## Steps\n1. Rewrite the question in my own words and find the command word (discuss, evaluate, compare)\n2. Write a one-sentence thesis\n3. Plan the paragraphs: point, evidence, explanation\n4. Add a counter-argument paragraph\n5. Plan the conclusion\n\n## Rules\n- Keep the plan in short bullet points\n- Do not write the full essay unless I ask\n\n## Done when\n- Has a thesis\n- Each paragraph has a point and evidence\n- Has a counter-argument\n"
+  },
+  {
+   "id": "psych-study-summary",
+   "version": 1,
+   "subject": "Psychology",
+   "title": "Summarise a study",
+   "icon": "brain",
+   "summary": "Summarises a research study: aim, method, results, evaluation.",
+   "skill": "---\nname: \"Summarise a study\"\ndescription: \"When I ask to summarise or evaluate a psychology or social science study or experiment.\"\nicon: brain\nautoPick: true\n---\n\n# Summarise a study\n\n## When to use\nWhen I ask to summarise or evaluate a psychology or social science study or experiment.\n\n## Steps\n1. Aim and hypothesis\n2. Method: participants, design, procedure\n3. Results in plain words with key numbers\n4. Conclusion\n5. Evaluation: strengths, weaknesses, ethics, generalisability\n\n## Rules\n- Never invent sample sizes or numbers\n- Say when details are not given\n\n## Output format\n### Aim\n### Method\n### Results\n### Conclusion\n### Evaluation\n\n## Done when\n- Has all five parts\n- Evaluation has strengths and weaknesses\n"
+  },
+  {
+   "id": "poem-analysis",
+   "version": 1,
+   "subject": "Literature",
+   "title": "Poem analysis",
+   "icon": "feather",
+   "summary": "Close-reads a poem: meaning, form, language and context.",
+   "skill": "---\nname: \"Poem analysis\"\ndescription: \"When I share a poem or ask to analyse or interpret a poem.\"\nicon: feather\nautoPick: true\n---\n\n# Poem analysis\n\n## When to use\nWhen I share a poem or ask to analyse or interpret a poem.\n\n## Steps\n1. Say what the poem is about in two sentences\n2. Look at form and structure (stanzas, rhyme, metre)\n3. Analyse key images, sound and word choices with short quotes\n4. Discuss tone and how it shifts\n5. Link to context and themes\n\n## Rules\n- Quote only short phrases\n- Support every claim with the text\n\n## Done when\n- Every point has a quote\n- Covers form and language\n"
+  },
+  {
+   "id": "flashcards",
+   "version": 1,
+   "subject": "Study skills",
+   "title": "Flashcards",
+   "icon": "cards",
+   "summary": "Turns notes or a chapter into question-and-answer cards.",
+   "skill": "---\nname: \"Flashcards\"\ndescription: \"When I ask to make flashcards or quiz questions from my notes or a chapter, for revision.\"\nicon: cards\nautoPick: true\n---\n\n# Flashcards\n\n## When to use\nWhen I ask to make flashcards or quiz questions from my notes or a chapter, for revision.\n\n## Steps\n1. Pick the key terms, facts and processes\n2. Write one question per card\n3. Keep each answer short\n\n## Rules\n- When I give notes, use only what is in them\n- Mix what, why and how questions\n- Answers under 20 words\n\n## Output format\nA numbered table with the columns Front and Back\n\n## Done when\n- Is a table with Front and Back\n- Every answer is under 20 words\n"
+  },
+  {
+   "id": "quiz-me",
+   "version": 1,
+   "subject": "Study skills",
+   "title": "Quiz me",
+   "icon": "cards",
+   "summary": "Asks you questions one at a time and marks your answers.",
+   "skill": "---\nname: \"Quiz me\"\ndescription: \"When I ask you to quiz me, test me or give me practice questions on a topic.\"\nicon: cards\nautoPick: true\n---\n\n# Quiz me\n\n## When to use\nWhen I ask you to quiz me, test me or give me practice questions on a topic.\n\n## Steps\n1. Ask one question at a time, starting easy\n2. Wait for my answer\n3. Mark it, explain briefly, and give the right answer if I was wrong\n4. Make the next question a little harder\n5. After ten questions give my score and what to revise\n\n## Rules\n- Never give the answer before I try\n- Keep it encouraging\n"
+  },
+  {
+   "id": "exam-study-plan",
+   "version": 1,
+   "subject": "Study skills",
+   "title": "Exam study plan",
+   "icon": "calendar",
+   "summary": "Makes a day-by-day revision timetable before exams.",
+   "skill": "---\nname: \"Exam study plan\"\ndescription: \"When I ask to plan my revision or make a study timetable before exams.\"\nicon: calendar\nautoPick: true\n---\n\n# Exam study plan\n\n## When to use\nWhen I ask to plan my revision or make a study timetable before exams.\n\n## Ask first\n- The exam dates and subjects\n- How many hours a day I can study\n\n## Steps\n1. List each subject and its topics\n2. Give more time to harder and higher-weight topics\n3. Spread the days, with breaks and a rest day each week\n4. Keep the last days for past papers and revision\n\n## Rules\n- No more hours a day than I said\n- Every day has a clear, small goal\n\n## Output format\nA table by day: Date, Subject, Topic, Hours\n\n## Done when\n- Covers every subject\n- Has a rest day each week\n"
+  },
+  {
+   "id": "summarise-chapter",
+   "version": 1,
+   "subject": "Study skills",
+   "title": "Summarise a chapter",
+   "icon": "book",
+   "summary": "Condenses a chapter or lecture into key points and terms.",
+   "skill": "---\nname: \"Summarise a chapter\"\ndescription: \"When I ask to summarise a chapter, lecture, article or my notes.\"\nicon: book\nautoPick: true\n---\n\n# Summarise a chapter\n\n## When to use\nWhen I ask to summarise a chapter, lecture, article or my notes.\n\n## Steps\n1. Give the main idea in two sentences\n2. List the key points in order\n3. List key terms with one-line definitions\n4. End with three likely exam questions\n\n## Rules\n- Use only what is in the text I give\n- Keep it to about a quarter of the original length\n\n## Done when\n- Has key points and key terms\n- Ends with exam questions\n"
+  },
+  {
+   "id": "exam-answer",
+   "version": 1,
+   "subject": "Study skills",
+   "title": "Exam answer by marks",
+   "icon": "graduationCap",
+   "summary": "Writes exam answers sized to the marks, as markers expect.",
+   "skill": "---\nname: \"Exam answer by marks\"\ndescription: \"When I give an exam or past paper question, with or without marks, and ask how to answer it.\"\nicon: graduationCap\nautoPick: true\n---\n\n# Exam answer by marks\n\n## When to use\nWhen I give an exam or past paper question, with or without marks, and ask how to answer it.\n\n## Steps\n1. Find the command word and what the marker wants\n2. Plan one point per mark (or per 2 to 3 marks for essays)\n3. Write the answer in that size\n4. Add a short note on how marks would be given\n\n## Rules\n- Match length to marks\n- Use the subject words markers look for\n\n## Done when\n- Length fits the marks\n- Has a marking note\n"
+  },
+  {
+   "id": "email-teacher",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Email to a teacher",
+   "icon": "mail",
+   "summary": "Writes a short, polite email to a teacher, professor or office.",
+   "skill": "---\nname: \"Email to a teacher\"\ndescription: \"When I ask to write an email to a teacher, professor, supervisor or college office.\"\nicon: mail\nautoPick: true\n---\n\n# Email to a teacher\n\n## When to use\nWhen I ask to write an email to a teacher, professor, supervisor or college office.\n\n## Steps\n1. Work out what I need from them\n2. Write a clear subject line\n3. Open politely, state the request in the first two lines\n4. Add only the needed details\n5. Close with thanks and my name\n\n## Rules\n- Under 150 words unless I ask for more\n- Polite but not flattering\n\n## Output format\nSubject: …\n\nDear …,\n\nShort paragraphs\n\nRegards,\nName\n\n## Done when\n- Starts with a subject line\n- Request is in the first two lines\n"
+  },
+  {
+   "id": "presentation-outline",
+   "version": 1,
+   "subject": "Writing",
+   "title": "Presentation outline",
+   "icon": "fileText",
+   "summary": "Plans slides with titles, points and speaker notes.",
+   "skill": "---\nname: \"Presentation outline\"\ndescription: \"When I ask to plan or outline a presentation, seminar or slides.\"\nicon: fileText\nautoPick: true\n---\n\n# Presentation outline\n\n## When to use\nWhen I ask to plan or outline a presentation, seminar or slides.\n\n## Ask first\n- How many minutes the talk is, if not given\n\n## Steps\n1. Find the goal and the audience\n2. Plan an opening hook\n3. Plan the slides: title and three points each\n4. Add speaker notes for each slide\n5. Plan a strong closing and two likely questions\n\n## Rules\n- No more than three points per slide\n- One idea per slide\n\n## Output format\nA numbered list of slides, each with Title, Points and Notes\n\n## Done when\n- Each slide has a title and notes\n- Ends with likely questions\n"
+  }
+ ]
+}
